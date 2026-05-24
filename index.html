@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StefanDotA | The Journey - From Zero to Top 100</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #141414;
+            --accent: #c9a227;
+            --accent-dark: #8b6914;
+            --text: #e8e8e8;
+            --text-muted: #666666;
+            --twitch: #9146ff;
+            --donation: #00b4d8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 0;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .brand-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--accent);
+            opacity: 0.5;
+        }
+
+        .brand-tagline {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a, .nav-links button {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            padding: 0;
+        }
+
+        .nav-links a:hover, .nav-links button:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a.active, .nav-links button.active {
+            color: var(--accent);
+        }
+
+        .nav-links a::after, .nav-links button::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a.active::after, .nav-links button.active::after,
+        .nav-links a:hover::after, .nav-links button:hover::after {
+            width: 100%;
+        }
+
+        /* Live Bar */
+        .live-bar {
+            background: rgba(145, 70, 255, 0.1);
+            border-bottom: 1px solid rgba(145, 70, 255, 0.3);
+            padding: 12px;
+            text-align: center;
+            position: fixed;
+            top: 81px;
+            width: 100%;
+            z-index: 999;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .live-btn-small {
+            background: var(--twitch);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 15px;
+            transition: all 0.3s;
+        }
+
+        .live-btn-small:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+
+        .countdown {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Landing Page - HERO SECTION */
+        .landing-hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 140px 50px 100px;
+            overflow: hidden;
+        }
+
+        .landing-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(201, 162, 39, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--twitch);
+            padding: 18px 40px;
+            border-radius: 4px;
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(145, 70, 255, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 18px 40px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-donate {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 2px solid var(--donation);
+            color: var(--donation);
+            padding: 15px 35px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn-donate:hover {
+            background: var(--donation);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-clip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(145, 70, 255, 0.2);
+            border: 2px solid var(--twitch);
+            color: var(--twitch);
+            padding: 15px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn-clip:hover {
+            background: var(--twitch);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Quick Stats Bar */
+        .quick-stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            padding: 40px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 4px;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            margin-top: 40px;
+        }
+
+        .quick-stat {
+            text-align: center;
+        }
+
+        .quick-stat-value {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .quick-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--text);
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Teaser Section */
+        .teaser-section {
+            padding: 100px 50px;
+            background: var(--secondary);
+        }
+
+        .teaser-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .teaser-content h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .teaser-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .teaser-quote {
+            border-left: 3px solid var(--accent);
+            padding-left: 25px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--text);
+            font-size: 1.2rem;
+        }
+
+        .teaser-visual {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(201, 162, 39, 0.1));
+            border-radius: 4px;
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banned-stamp {
+            position: absolute;
+            border: 3px solid rgba(139, 0, 0, 0.6);
+            padding: 20px 40px;
+            transform: rotate(-15deg);
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: rgba(139, 0, 0, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .xibbe-card {
+            background: rgba(201, 162, 39, 0.1);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            padding: 25px;
+            border-radius: 4px;
+            margin: 25px 0;
+        }
+
+        .xibbe-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .xibbe-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            padding: 100px 50px;
+            background: var(--primary);
+        }
+
+        .dashboard-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .dashboard-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .dashboard-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .dashboard-card.featured {
+            border-color: var(--accent);
+            background: rgba(201, 162, 39, 0.05);
+        }
+
+        .dashboard-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .dashboard-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .progress-mini {
+            margin-top: 20px;
+        }
+
+        .progress-mini-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-mini-fill {
+            height: 100%;
+            width: 53%;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* Heroes Preview */
+        .heroes-preview {
+            padding: 100px 50px;
+            background: var(--secondary);
+        }
+
+        .heroes-mini-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .hero-mini-card {
+            width: 150px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hero-mini-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .hero-mini-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 15px;
+            border: 3px solid rgba(201, 162, 39, 0.3);
+            transition: all 0.3s;
+        }
+
+        .hero-mini-card:hover .hero-mini-img {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(201, 162, 39, 0.3);
+        }
+
+        .hero-mini-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-mini-card h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+
+        /* Clips Section */
+        .clips-section {
+            padding: 100px 50px;
+            background: var(--primary);
+        }
+
+        .clips-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .clips-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .clip-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .clip-card:hover {
+            border-color: var(--twitch);
+            transform: translateY(-5px);
+        }
+
+        .clip-placeholder {
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(145, 70, 255, 0.1), rgba(201, 162, 39, 0.1));
+            position: relative;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(145, 70, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(145, 70, 255, 0.5);
+        }
+
+        .clip-info {
+            padding: 20px;
+        }
+
+        .clip-info h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .clip-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Quick FAQ */
+        .quick-faq {
+            padding: 100px 50px;
+            background: var(--secondary);
+        }
+
+        .faq-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .faq-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--accent);
+        }
+
+        .faq-item h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .faq-item.active p {
+            display: block;
+            margin-top: 15px;
+        }
+
+        .faq-item.active {
+            border-color: var(--accent);
+            background: rgba(201, 162, 39, 0.05);
+        }
+
+        .faq-icon {
+            color: var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* CTA Section */
+        .cta-section-full {
+            padding: 120px 50px;
+            background: linear-gradient(180deg, var(--secondary) 0%, var(--primary) 100%);
+            text-align: center;
+        }
+
+        .cta-section-full h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--text);
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .cta-section-full p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* FULL PAGES */
+        .page-content {
+            padding: 140px 50px 100px;
+            min-height: 100vh;
+        }
+
+        /* Journey Page */
+        .journey-page {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .story-block {
+            margin-bottom: 80px;
+        }
+
+        .story-block h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .story-block p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Timeline Page */
+        .timeline-page {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        .timeline-item {
+            padding-left: 60px;
+            padding-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--secondary);
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .timeline-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Progress Page */
+        .progress-page {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .mmr-big-display {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .mmr-current-big {
+            font-family: 'Cinzel', serif;
+            font-size: 6rem;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+
+        .mmr-label-big {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .progress-full {
+            background: rgba(255,255,255,0.05);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 40px 0;
+        }
+
+        .progress-full-fill {
+            height: 100%;
+            width: 53%;
+            background: linear-gradient(90deg, var(--text-muted), var(--accent));
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .progress-full-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 30px;
+            background: linear-gradient(90deg, transparent, var(--accent));
+            filter: blur(10px);
+        }
+
+        .milestones-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .milestone-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .milestone-card.completed {
+            border-color: var(--accent);
+            background: rgba(201, 162, 39, 0.1);
+        }
+
+        .milestone-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .milestone-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Heroes Page */
+        .heroes-page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .heroes-full-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+        }
+
+        .hero-full-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .hero-full-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .hero-full-img {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .hero-full-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.3s;
+        }
+
+        .hero-full-card:hover .hero-full-img img {
+            transform: scale(1.1);
+        }
+
+        .hero-full-body {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .hero-full-body h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .hero-role {
+            display: inline-block;
+            background: rgba(201, 162, 39, 0.2);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* FAQ Page */
+        .faq-page {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-full-item {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 0;
+        }
+
+        .faq-full-question {
+            padding: 30px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .faq-full-question:hover {
+            color: var(--accent);
+        }
+
+        .faq-full-question h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            color: var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .faq-full-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-full-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-full-item.active .faq-full-answer {
+            max-height: 500px;
+            padding-bottom: 30px;
+        }
+
+        .faq-full-answer p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Support Page */
+        .support-page {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .support-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 60px;
+            margin-bottom: 40px;
+        }
+
+        .support-card i {
+            font-size: 4rem;
+            color: var(--donation);
+            margin-bottom: 20px;
+        }
+
+        .support-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .support-card p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .contact-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            border-top: 1px solid rgba(201, 162, 39, 0.2);
+            padding: 60px 50px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-brand {
+            margin-bottom: 30px;
+        }
+
+        .footer-brand .brand {
+            justify-content: center;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .footer-social a {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5rem; }
+            .teaser-grid { grid-template-columns: 1fr; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .heroes-full-grid { grid-template-columns: repeat(3, 1fr); }
+            .faq-grid { grid-template-columns: 1fr; }
+            .milestones-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; }
+            .clips-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .quick-stats { flex-direction: column; gap: 30px; }
+            .heroes-mini-grid { flex-wrap: wrap; }
+            .heroes-full-grid { grid-template-columns: repeat(2, 1fr); }
+            .page-content { padding: 120px 20px 80px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="brand" onclick="showTab('landing')">
+                <span class="brand-name">StefanDotA</span>
+                <span class="brand-divider"></span>
+                <span class="brand-tagline">The Journey</span>
+            </div>
+            <ul class="nav-links">
+                <li><button onclick="showTab('landing')" class="nav-btn active" data-tab="landing">Home</button></li>
+                <li><button onclick="showTab('journey')" class="nav-btn" data-tab="journey">The Journey</button></li>
+                <li><button onclick="showTab('progress')" class="nav-btn" data-tab="progress">Progress</button></li>
+                <li><button onclick="showTab('heroes')" class="nav-btn" data-tab="heroes">Heroes</button></li>
+                <li><button onclick="showTab('faq')" class="nav-btn" data-tab="faq">FAQ</button></li>
+                <li><button onclick="showTab('support')" class="nav-btn" data-tab="support">Support</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Live Bar -->
+    <div class="live-bar">
+        <div class="live-indicator" id="live-indicator">
+            <span class="live-dot"></span>
+            <span id="live-text">Loading...</span>
+        </div>
+    </div>
+
+    <!-- LANDING PAGE -->
+    <div id="landing" class="tab-content active">
+        <!-- Hero Section -->
+        <section class="landing-hero">
+            <div class="hero-content">
+                <span class="hero-eyebrow">The Impossible Challenge</span>
+                <h1>
+                    From Zero
+                    <span>To Top 100</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Banned for being too good. Reborn to conquer. Professional Dota 2 player climbing from 0 to 15,000 MMR in less than a year.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://www.twitch.tv/stefandota08" target="_blank" class="btn-primary">
+                        <i class="fab fa-twitch"></i>
+                        Follow on Twitch
+                    </a>
+                    <button onclick="showTab('journey')" class="btn-secondary">
+                        Read The Story
+                    </button>
+                </div>
+                <a href="https://streamlabs.com/stefandota08/tip" target="_blank" class="btn-donate">
+                    <i class="fas fa-heart"></i>
+                    Support The Grind - New PC
+                </a>
+
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <span class="quick-stat-value">8,000</span>
+                        <span class="quick-stat-label">Current MMR</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="quick-stat-value">500</span>
+                        <span class="quick-stat-label">Games Played</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="quick-stat-value">75%</span>
+                        <span class="quick-stat-label">Win Rate</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="quick-stat-value">23</span>
+                        <span class="quick-stat-label">Best Streak</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teaser Section -->
+        <section class="teaser-section">
+            <div class="teaser-grid">
+                <div class="teaser-content">
+                    <h3>The Incident</h3>
+                    <p>
+                        A crazy Huskar game against two Top 100 players. StefanDotA dominated so hard that accusations flew. 
+                        His plays were so clean, that they thought he was cheating? Or smurfing? Or both? Players were so unsure.
+                    </p>
+                    <div class="xibbe-card">
+                        <h4><i class="fas fa-star"></i> The Catalyst</h4>
+                        <p>Xibbe raided with 200+ viewers. That raid changed everything.</p>
+                    </div>
+                    <div class="teaser-quote">
+                        "Banned for smurfing. The ultimate compliment wrapped in injustice."
+                    </div>
+                    <div class="teaser-quote" style="border-color: var(--accent);">
+                        "Thank you, Xibbe"
+                        <cite style="display: block; margin-top: 10px; color: var(--accent);">— StefanDotA</cite>
+                    </div>
+                    <button onclick="showTab('journey')" class="btn-secondary">Read Full Story</button>
+                </div>
+                <div class="teaser-visual">
+                    <div class="banned-stamp">Banned</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section">
+            <div class="section-header">
+                <h2>At A Glance</h2>
+                <p>Current status of the journey</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>MMR Progress</h3>
+                    <p>8,000 / 15,000 MMR</p>
+                    <div class="progress-mini">
+                        <div class="progress-mini-bar">
+                            <div class="progress-mini-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-card featured">
+                    <div class="dashboard-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Current Rank</h3>
+                    <p>Immortal - Top 500 EU</p>
+                    <p style="margin-top: 10px; font-size: 0.85rem;">Climbing to Top 100</p>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3>Games Played</h3>
+                    <p>500 Total Games</p>
+                    <p style="margin-top: 10px; font-size: 0.85rem;">75% Win Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Heroes Preview -->
+        <section class="heroes-preview">
+            <div class="section-header">
+                <h2>Signature Heroes</h2>
+                <p>Position 2 Specialists - Click to view all</p>
+            </div>
+            <div class="heroes-mini-grid">
+                <div class="hero-mini-card" onclick="showTab('heroes')">
+                    <div class="hero-mini-img">
+                        <img src="https://i.imgur.com/FMbGCcp.png" alt="Invoker">
+                    </div>
+                    <h4>Invoker</h4>
+                </div>
+                <div class="hero-mini-card" onclick="showTab('heroes')">
+                    <div class="hero-mini-img">
+                        <img src="https://i.imgur.com/jPfv38O.png" alt="Beastmaster">
+                    </div>
+                    <h4>Beastmaster</h4>
+                </div>
+                <div class="hero-mini-card" onclick="showTab('heroes')">
+                    <div class="hero-mini-img">
+                        <img src="https://i.imgur.com/7AkclAN.png" alt="Queen of Pain">
+                    </div>
+                    <h4>Queen of Pain</h4>
+                </div>
+                <div class="hero-mini-card" onclick="showTab('heroes')">
+                    <div class="hero-mini-img">
+                        <img src="https://i.imgur.com/8aACXBP.png" alt="Ember Spirit">
+                    </div>
+                    <h4>Ember Spirit</h4>
+                </div>
+                <div class="hero-mini-card" onclick="showTab('heroes')">
+                    <div class="hero-mini-img">
+                        <img src="https://i.imgur.com/O6DJGCU.png" alt="Storm Spirit">
+                    </div>
+                    <h4>Storm Spirit</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clips Section -->
+        <section class="clips-section">
+            <div class="section-header">
+                <h2>Clips of That Game</h2>
+                <p>The legendary Huskar game that started it all</p>
+            </div>
+            <div class="clips-container">
+                <div class="clips-grid">
+                    <div class="clip-card">
+                        <div class="clip-placeholder">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="clip-info">
+                            <h4>Clip 1</h4>
+                            <p>The Huskar Dominance</p>
+                        </div>
+                    </div>
+                    <div class="clip-card">
+                        <div class="clip-placeholder">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="clip-info">
+                            <h4>Clip 2</h4>
+                            <p>The Accusations Begin</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <a href="https://www.twitch.tv/stefandota08/clip/CautiousHedonisticSushiFUNgineer-WJa7BWesNGXqoilf?filter=clips&range=all" target="_blank" class="btn-clip" style="margin-right: 15px;">
+                        <i class="fas fa-play"></i>
+                        Watch Clip 1
+                    </a>
+                    <a href="https://www.twitch.tv/stefandota08/clip/IntelligentSpeedyCormorantWutFace-Xd-m7o8F62cUReK7?filter=clips&range=all" target="_blank" class="btn-clip">
+                        <i class="fas fa-play"></i>
+                        Watch Clip 2
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick FAQ -->
+        <section class="quick-faq">
+            <div class="section-header">
+                <h2>Common Questions</h2>
+                <p>Quick answers - Click for full FAQ</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item" onclick="toggleQuickFaq(this)">
+                    <h3>Why was he banned? <i class="fas fa-plus faq-icon"></i></h3>
+                    <p>Mass reported by Koma and viewers after dominating a Huskar game. Accused of smurfing for being too good.</p>
+                </div>
+                <div class="faq-item" onclick="toggleQuickFaq(this)">
+                    <h3>What's the goal? <i class="fas fa-plus faq-icon"></i></h3>
+                    <p>0 to 15,000 MMR and Top 100 EU in less than one year. Currently at 8,000 MMR.</p>
+                </div>
+                <div class="faq-item" onclick="toggleQuickFaq(this)">
+                    <h3>When does he stream? <i class="fas fa-plus faq-icon"></i></h3>
+                    <p>Daily at 21:00 CET (9 PM) until around 7:00 AM CET. Follow to get notified when live.</p>
+                </div>
+                <div class="faq-item" onclick="toggleQuickFaq(this)">
+                    <h3>How can I support? <i class="fas fa-plus faq-icon"></i></h3>
+                    <p>Follow on Twitch, engage in chat, share the stream, or donate via Streamlabs for new PC equipment.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <button onclick="showTab('faq')" class="btn-secondary">View All FAQ</button>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section-full">
+            <h2>Witness History</h2>
+            <p>Join thousands watching the impossible become reality. From banned to Top 100. This is Dota 2 history in the making.</p>
+            <div class="hero-buttons" style="justify-content: center;">
+                <a href="https://www.twitch.tv/stefandota08" target="_blank" class="btn-primary">
+                    <i class="fab fa-twitch"></i>
+                    Follow Now
+                </a>
+                <a href="https://streamlabs.com/stefandota08/tip" target="_blank" class="btn-donate">
+                    <i class="fas fa-heart"></i>
+                    Donate
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- THE JOURNEY PAGE -->
+    <div id="journey" class="tab-content">
+        <div class="page-content">
+            <div class="section-header">
+                <h2>The Journey</h2>
+                <p>From banned to legendary - The complete story</p>
+            </div>
+            <div class="journey-page">
+                <div class="story-block">
+                    <h3>The Beginning</h3>
+                    <p>
+                        April 20, 2026. StefanDotA started streaming on a whim. No expectations, no grand plan - just a high-level Position 2 player 
+                        showing off his skills at 13,000 MMR. The main heroes were Invoker, Beastmaster, Queen of Pain, Ember Spirit, and Storm Spirit.
+                    </p>
+                    <p>
+                        Just another stream in the sea of Dota 2 content. Until one fateful match changed everything.
+                    </p>
+                </div>
+
+                <div class="story-block">
+                    <h3>The Huskar Game</h3>
+                    <p>
+                        It was a regular high-MMR match. StefanDotA locked in Huskar. Across the battlefield stood two of Europe's recognized players - 
+                        Koma and Analog, both Top 100 professional players and streamers.
+                    </p>
+                    <p>
+                        What followed was domination. Pure, unfiltered dominance. StefanDotA's plays were so clean, so precise, so mechanically perfect 
+                        that the enemy team couldn't comprehend what was happening. His game sense was on another level.
+                    </p>
+                    <p>
+                        His plays were so clean, that they thought he was cheating? Or smurfing? Or both? Players were so unsure. The accusations started flying in all-chat. 
+                        The reports started pouring in.
+                    </p>
+                </div>
+
+                <div class="story-block">
+                    <h3>The Ban & The Raid</h3>
+                    <p>
+                        Mass reported by Koma and his entire viewership, StefanDotA's account was automatically banned for "smurfing." 
+                        The irony? He wasn't smurfing - he was just that good. The ban was the ultimate compliment wrapped in injustice.
+                    </p>
+                    <p>
+                        But fate works in mysterious ways. On StefanDotA's team that game was Xibbe, a famous Twitch streamer. 
+                        Witnessing the legendary performance, Xibbe decided to raid StefanDotA's channel with 200+ viewers.
+                    </p>
+                    <div class="xibbe-card" style="max-width: 500px;">
+                        <h4><i class="fas fa-star"></i> Xibbe - The Catalyst</h4>
+                        <p>200+ viewer raid. That raid changed everything.</p>
+                    </div>
+                    <div class="teaser-quote">
+                        "Thank you, Xibbe"
+                        <cite style="display: block; margin-top: 15px;">— StefanDotA</cite>
+                    </div>
+                </div>
+
+                <div class="story-block">
+                    <h3>The Challenge Is Set</h3>
+                    <p>
+                        That raid, that recognition, that moment of validation - it ignited something. StefanDotA made a decision: 
+                        instead of appealing the ban, he would embrace the challenge.
+                    </p>
+                    <p>
+                        A new account. Zero MMR. One goal: 15,000 MMR and Top 100 EU in less than a year. The hardest challenge in Dota 2 history.
+                    </p>
+                    <p>
+                        Currently at 8,000 MMR with approximately 300 days remaining. Every game streamed live. Every victory and defeat documented. 
+                        This is history in the making.
+                    </p>
+                    <div class="teaser-quote">
+                        "From new account to Top 100 in less than a year. This is the hardest challenge in Dota 2 history."
+                        <cite style="display: block; margin-top: 15px;">— StefanDotA</cite>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRESS PAGE -->
+    <div id="progress" class="tab-content">
+        <div class="page-content">
+            <div class="section-header">
+                <h2>The Climb</h2>
+                <p>Real-time progress toward 15,000 MMR</p>
+            </div>
+            <div class="progress-page">
+                <div class="mmr-big-display">
+                    <span class="mmr-current-big">8,000</span>
+                    <span class="mmr-label-big">Current MMR / 15,000 Target</span>
+                </div>
+
+                <div class="progress-full">
+                    <div class="progress-full-fill"></div>
+                </div>
+
+                <div style="text-align: center; margin: 40px 0;">
+                    <p style="color: var(--text-muted); font-size: 1.2rem;">
+                        <span style="color: var(--accent); font-weight: 600;">53%</span> Complete — 
+                        <span style="color: var(--accent); font-weight: 600;">7,000</span> MMR remaining
+                    </p>
+                </div>
+
+                <div class="milestones-grid">
+                    <div class="milestone-card completed">
+                        <h4>Calibration</h4>
+                        <p>Completed</p>
+                    </div>
+                    <div class="milestone-card completed">
+                        <h4>4,000 MMR</h4>
+                        <p>Achieved</p>
+                    </div>
+                    <div class="milestone-card completed">
+                        <h4>6,000 MMR</h4>
+                        <p>Achieved</p>
+                    </div>
+                    <div class="milestone-card completed">
+                        <h4>8,000 MMR</h4>
+                        <p>Current</p>
+                    </div>
+                    <div class="milestone-card">
+                        <h4>10,000 MMR</h4>
+                        <p>Next Goal</p>
+                    </div>
+                    <div class="milestone-card">
+                        <h4>Top 800</h4>
+                        <p>Leaderboard</p>
+                    </div>
+                    <div class="milestone-card">
+                        <h4>15,000 MMR</h4>
+                        <p>Top 100</p>
+                    </div>
+                    <div class="milestone-card">
+                        <h4>Challenge Complete</h4>
+                        <p>Final Goal</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 80px; text-align: center;">
+                    <h3 style="font-family: 'Cinzel', serif; color: var(--accent); margin-bottom: 30px;">Live Statistics Since Start</h3>
+                    <div class="dashboard-grid" style="max-width: 800px; margin: 0 auto;">
+                        <div class="dashboard-card">
+                            <div class="dashboard-icon"><i class="fas fa-gamepad"></i></div>
+                            <h3>Games Played</h3>
+                            <p>500</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="dashboard-icon"><i class="fas fa-percentage"></i></div>
+                            <h3>Win Rate</h3>
+                            <p>75%</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="dashboard-icon"><i class="fas fa-fire"></i></div>
+                            <h3>Best Win Streak</h3>
+                            <p>23 Wins</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEROES PAGE -->
+    <div id="heroes" class="tab-content">
+        <div class="page-content">
+            <div class="section-header">
+                <h2>Arsenal</h2>
+                <p>Position 2 Specialists — The Tools of Ascension</p>
+            </div>
+            <div class="heroes-page">
+                <div class="heroes-full-grid">
+                    <div class="hero-full-card">
+                        <div class="hero-full-img">
+                            <img src="https://i.imgur.com/FMbGCcp.png" alt="Invoker">
+                        </div>
+                        <div class="hero-full-body">
+                            <h3>Invoker</h3>
+                            <span class="hero-role">Position 2</span>
+                            <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.9rem;">Quas Wex Exort mastery. The Arsenal Magus.</p>
+                        </div>
+                    </div>
+                    <div class="hero-full-card">
+                        <div class="hero-full-img">
+                            <img src="https://i.imgur.com/jPfv38O.png" alt="Beastmaster">
+                        </div>
+                        <div class="hero-full-body">
+                            <h3>Beastmaster</h3>
+                            <span class="hero-role">Position 2</span>
+                            <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.9rem;">Karroch. Lord of the Wild.</p>
+                        </div>
+                    </div>
+                    <div class="hero-full-card">
+                        <div class="hero-full-img">
+                            <img src="https://i.imgur.com/7AkclAN.png" alt="Queen of Pain">
+                        </div>
+                        <div class="hero-full-body">
+                            <h3>Queen of Pain</h3>
+                            <span class="hero-role">Position 2</span>
+                            <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.9rem;">Akasha. The Succubus.</p>
+                        </div>
+                    </div>
+                    <div class="hero-full-card">
+                        <div class="hero-full-img">
+                            <img src="https://i.imgur.com/8aACXBP.png" alt="Ember Spirit">
+                        </div>
+                        <div class="hero-full-body">
+                            <h3>Ember Spirit</h3>
+                            <span class="hero-role">Position 2</span>
+                            <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.9rem;">Xin. The Burning Guardian.</p>
+                        </div>
+                    </div>
+                    <div class="hero-full-card">
+                        <div class="hero-full-img">
+                            <img src="https://i.imgur.com/O6DJGCU.png" alt="Storm Spirit">
+                        </div>
+                        <div class="hero-full-body">
+                            <h3>Storm Spirit</h3>
+                            <span class="hero-role">Position 2</span>
+                            <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.9rem;">Raijin. The Thunderkeg.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ PAGE -->
+    <div id="faq" class="tab-content">
+        <div class="page-content">
+            <div class="section-header">
+                <h2>FAQ</h2>
+                <p>Everything you need to know about the journey</p>
+            </div>
+            <div class="faq-page">
+                <div class="faq-full-item">
+                    <div class="faq-full-question" onclick="toggleFaqFull(this)">
+                        <h3>Why was StefanDotA banned?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-full-answer">
+                        <p>StefanDotA was banned after a legendary Huskar game against two Top 100 players (Koma and Analog). His plays were so clean and dominant that they believed he must be smurfing or cheating. Mass reports from Koma and his viewership led to an automatic ban for "smurfing" - despite StefanDotA being a legitimate high-MMR player at 13,000 MMR.</p>
+                    </div>
+                </div>
+                <div class="faq-full-item">
+                    <div class="faq-full-question" onclick="toggleFaqFull(this)">
+                        <h3>Why create a new account instead of appealing the ban?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-full-answer">
+                        <p>Instead of fighting the ban through appeals, StefanDotA saw an opportunity. The ban became the catalyst for something bigger: The hardest challenge in Dota 2 history. Climbing from 0 to 15,000 MMR and Top 100 EU in less than a year. Sometimes setbacks become setups for something legendary. Plus, the documentation of this journey creates compelling content for the community.</p>
+                    </div>
+                </div>
+                <div class="faq-full-item">
+                    <div class="faq-full-question" onclick="toggleFaqFull(this)">
+                        <h3>What is the goal of this challenge?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-full-answer">
+                        <p>The goal is to reach 15,000 MMR and secure a spot in the Top 100 EU leaderboard in less than one year, starting from a brand new account. Currently at 8,000 MMR with approximately 300 days remaining. This is documented live on Twitch for complete transparency - every game, every win, every loss, all part of the journey.</p>
+                    </div>
+                </div>
+                <div class="faq-full-item">
+                    <div class="faq-full-question" onclick="toggleFaqFull(this)">
+                        <h3>Who is Xibbe and what role did they play?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-full-answer">
+                        <p>Xibbe is a famous Twitch streamer who happened to be on StefanDotA's team during the legendary Huskar game. After witnessing the dominant performance that led to the ban, Xibbe decided to raid StefanDotA's channel with 200+ viewers. That raid changed everything - it provided massive motivation and exposure, ultimately leading StefanDotA to commit to professional streaming and document this historic challenge.</p>
+                    </div>
+                </div>
+                <div class="faq-full-item">
+                    <div class="faq-full-question" onclick="toggleFaqFull(this)">
+                        <h3>When does StefanDotA stream?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-full-answer">
+                        <p>StefanDotA streams daily starting at 21:00 CET (9:00 PM Central European Time) and typically streams until around 7:00 AM CET. This schedule allows for maximum grinding during EU prime hours. Follow on Twitch to get notified when the stream goes live and witness the climb to 15,000 MMR in real-time.</p>
+                    </div>
+                </div>
+                <div class="faq-full-item">
+                    <div class="faq-full-question" onclick="toggleFaqFull(this)">
+                        <h3>How can I support the journey?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-full-answer">
+                        <p>You can support by following on Twitch, engaging in chat, sharing the stream with friends, and if you'd like to contribute financially, donations via Streamlabs go toward upgrading equipment (better PC for higher quality streams). Every follow and view helps grow the community around this historic Dota 2 challenge. The goal is a new PC for better FPS and stream quality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPORT PAGE -->
+    <div id="support" class="tab-content">
+        <div class="page-content">
+            <div class="section-header">
+                <h2>Support The Journey</h2>
+                <p>Help make this challenge the best it can be</p>
+            </div>
+            <div class="support-page">
+                <div class="support-card">
+                    <i class="fas fa-desktop"></i>
+                    <h3>New PC Fund</h3>
+                    <p>Donations go directly toward upgrading the streaming setup. Better FPS means better plays, better content, and a better viewing experience for everyone following the journey.</p>
+                    <a href="https://streamlabs.com/stefandota08/tip" target="_blank" class="btn-donate" style="display: inline-flex; margin-top: 20px;">
+                        <i class="fas fa-heart"></i>
+                        Donate via Streamlabs
+                    </a>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>stefangramatikov98@gmail.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fab fa-discord"></i>
+                        <h4>Discord</h4>
+                        <p>stefandota08</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 60px; text-align: center;">
+                    <h3 style="font-family: 'Cinzel', serif; color: var(--accent); margin-bottom: 20px;">Other Ways to Support</h3>
+                    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 30px;">
+                        Even without donations, you can help by following on Twitch, engaging in chat, sharing clips with friends, 
+                        and being part of the community that's watching history unfold.
+                    </p>
+                    <a href="https://www.twitch.tv/stefandota08" target="_blank" class="btn-primary">
+                        <i class="fab fa-twitch"></i>
+                        Follow on Twitch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand" onclick="showTab('landing')" style="cursor: pointer;">
+                    <span class="brand-name">StefanDotA</span>
+                    <span class="brand-divider"></span>
+                    <span class="brand-tagline">The Journey</span>
+                </div>
+                <p style="margin-top: 20px;">From 0 to 15,000 MMR. The hardest challenge in Dota 2 history.</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.twitch.tv/stefandota08" target="_blank"><i class="fab fa-twitch"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 StefanDotA — The Journey. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Live indicator
+        function updateLiveStatus() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            const liveText = document.getElementById('live-text');
+            
+            const streamStart = 21;
+            const streamEnd = 7;
+            
+            const isLive = (currentHour >= streamStart) || (currentHour < streamEnd);
+            
+            if (isLive) {
+                liveText.innerHTML = 'LIVE NOW <a href="https://www.twitch.tv/stefandota08" target="_blank" class="live-btn-small">Watch Live</a>';
+            } else {
+                let hoursUntil = streamStart - currentHour;
+                if (hoursUntil < 0) hoursUntil += 24;
+                
+                const minutesUntil = 60 - currentMinute;
+                if (minutesUntil < 60) hoursUntil--;
+                
+                liveText.innerHTML = `Live in <span class="countdown">${hoursUntil}h ${minutesUntil}m</span>`;
+            }
+        }
+
+        updateLiveStatus();
+        setInterval(updateLiveStatus, 60000);
+
+        // Quick FAQ toggle
+        function toggleQuickFaq(element) {
+            element.classList.toggle('active');
+        }
+
+        // Full FAQ toggle
+        function toggleFaqFull(element) {
+            const parent = element.parentElement;
+            parent.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
